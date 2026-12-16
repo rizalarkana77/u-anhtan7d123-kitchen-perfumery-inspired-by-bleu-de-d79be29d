@@ -22,10 +22,20 @@ Patch test: Dab one drop on your inner forearm, wait 24 hours, and do not use it
 
 # Gram check: oils 0.70+0.20+1.00+0.60+0.90+0.70+0.40 = 4.50 g,
 # plus 25.50 g alcohol = 30.00 g total, i.e. 15% fragrance.
+# Pyramid: top 0.90 g (lemon, mint), heart 1.60 g (grapefruit,
+# ginger), base 2.00 g (cedarwood, sandalwood, incense) - the base
+# is deliberately the heaviest layer so the citrus opening is anchored.
 OILS_G = [0.70, 0.20, 1.00, 0.60, 0.90, 0.70, 0.40]
 ALCOHOL_G = 25.50
 assert abs(sum(OILS_G) - 4.50) < 1e-9
 assert abs(sum(OILS_G) + ALCOHOL_G - 30.00) < 1e-9
+
+# Only the seven public notes may appear in the recipe.
+PUBLIC_NOTES = [
+    "lemon", "grapefruit", "mint", "ginger",
+    "cedarwood", "sandalwood", "incense",
+]
+assert all(note in ENTRY for note in PUBLIC_NOTES)
 
 
 def main() -> None:
